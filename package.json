@@ -1,0 +1,1 @@
+{"description":"Concept motion brand guidelines for fictional short-video app Loopin (portfolio lab).","name":"motion-brand-guidelines","private":true,"scripts":{"start":"node server.js","test":"node test/run-tests.js"},"version":"1.0.0"}

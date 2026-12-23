@@ -1,0 +1,177 @@
+/* Motion Brand Guidelines — Loopin (fictional concept).
+   Tokens below mirror src/motion.js exactly; tests enforce the match.
+   Interface animation uses transform/opacity only (plus stroke-dashoffset
+   for the single logo draw) so it stays on the compositor. */
+:root{
+  --motion-duration-instant:80ms;
+  --motion-duration-fast:140ms;
+  --motion-duration-base:220ms;
+  --motion-duration-slow:360ms;
+  --motion-duration-slower:560ms;
+  --motion-duration-cinematic:900ms;
+  --motion-easing-linear:cubic-bezier(0, 0, 1, 1);
+  --motion-easing-standard:cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-easing-enter:cubic-bezier(0, 0, 0.2, 1);
+  --motion-easing-exit:cubic-bezier(0.4, 0, 1, 1);
+  --motion-easing-gentle:cubic-bezier(0.25, 0.1, 0.25, 1);
+  --motion-easing-expressive:cubic-bezier(0.34, 1.4, 0.64, 1);
+  --motion-distance-nudge:4px;
+  --motion-distance-shift:12px;
+  --motion-distance-slide:24px;
+  --motion-distance-page:48px;
+  --motion-stagger-tight:30ms;
+  --motion-stagger-base:50ms;
+  --motion-stagger-loose:80ms;
+  --ink:#14101f; --paper:#faf8ff; --violet:#6d28d9; --violet-deep:#4c1d95;
+  --coral:#f43f5e; --amber:#f59e0b; --muted:#5b5470; --line:#e3def2; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:var(--violet-deep)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+header.hero{background:linear-gradient(135deg,var(--violet-deep),var(--violet) 55%,var(--coral));color:#fff;padding:3rem 1.25rem 2.5rem}
+.wrap{max-width:1060px;margin:0 auto;padding:0 1.25rem}
+.hero .wrap{padding:0}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.15rem .7rem;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:.6rem 0 .3rem;line-height:1.1}
+.hero p{max-width:44rem;margin:.4rem 0}
+.hero .logo-stage{margin-top:1.5rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+main{padding:2rem 0 3rem}
+section{margin:2.75rem 0}
+h2{font-size:1.6rem;margin:0 0 .4rem}
+h3{margin:1.4rem 0 .4rem}
+.lede{color:var(--muted);max-width:46rem;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.card h3{margin-top:0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);font-size:.94rem;vertical-align:top}
+th{background:#f1edfd}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#f1edfd;padding:.05rem .35rem;border-radius:5px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--violet);color:#fff;border:0;border-radius:999px;padding:.6rem 1.3rem;font-weight:600;transition:transform var(--motion-duration-instant) var(--motion-easing-standard),opacity var(--motion-duration-instant) var(--motion-easing-standard)}
+.anim-button-press:active{transform:scale(.96)}
+.btn:active{transform:scale(.96)}
+.btn.secondary{background:#fff;color:var(--violet-deep);border:2px solid var(--violet)}
+.btn[disabled]{opacity:.55;cursor:default}
+.toolbar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.note{color:var(--muted);font-size:.92rem}
+
+/* ---- logo ---- */
+.logo-mark{width:120px;height:120px;flex:none}
+.logo-mark .loop{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:0}
+.logo-mark .play{fill:var(--amber)}
+.anim-logo-draw .loop{animation:logo-draw var(--motion-duration-slower) var(--motion-easing-enter) both}
+.anim-logo-draw .play{animation:logo-play var(--motion-duration-base) var(--motion-easing-enter) 560ms both}
+@keyframes logo-draw{from{stroke-dashoffset:340}to{stroke-dashoffset:0}}
+@keyframes logo-play{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.anim-logo-settle{animation:logo-settle var(--motion-duration-base) var(--motion-easing-expressive) 780ms both;transform-origin:center}
+@keyframes logo-settle{from{transform:scale(1.04)}to{transform:scale(1)}}
+.storyboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+.frame{background:var(--violet-deep);color:#fff;border-radius:14px;padding:1rem;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.frame .mark{font-size:2rem;line-height:1}
+.frame small{opacity:.85}
+.frame strong{display:block;margin-top:.4rem}
+.frame p{margin:.25rem 0 0;font-size:.88rem;opacity:.92}
+
+/* ---- easing cards ---- */
+.easing-card svg{width:100%;height:auto;display:block;background:#f7f4ff;border:1px solid var(--line);border-radius:10px}
+.easing-track{position:relative;height:10px;background:#eee9fb;border-radius:999px;margin:.8rem 0 .2rem}
+.anim-easing-dot{position:absolute;top:50%;left:0;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--coral);will-change:transform}
+
+/* ---- micro-interactions ---- */
+.demo-row{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+.demo-box{flex:1 1 280px}
+.switch{position:relative;width:58px;height:32px;border-radius:999px;border:2px solid var(--violet);background:#fff;padding:0}
+.anim-toggle .track-on,.switch .track-on{position:absolute;inset:0;border-radius:999px;background:var(--violet);opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-easing-standard)}
+.anim-toggle .knob,.switch .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--violet);transition:transform var(--motion-duration-fast) var(--motion-easing-standard)}
+.switch[aria-checked="true"] .track-on{opacity:1}
+.switch[aria-checked="true"] .knob{transform:translateX(26px);background:#fff}
+.toast-zone{min-height:64px;position:relative}
+.toast{background:var(--ink);color:#fff;border-radius:12px;padding:.7rem 1rem;display:inline-flex;gap:.6rem;align-items:center;box-shadow:0 10px 30px rgba(20,16,31,.25)}
+.anim-toast-in{animation:toast-in var(--motion-duration-base) var(--motion-easing-enter) both}
+@keyframes toast-in{from{opacity:0;transform:translateY(var(--motion-distance-shift))}to{opacity:1;transform:translateY(0)}}
+.anim-toast-out{animation:toast-out var(--motion-duration-fast) var(--motion-easing-exit) both}
+@keyframes toast-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(var(--motion-distance-shift))}}
+.skeleton{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;padding:1rem}
+.sk-line{height:14px;border-radius:7px;background:#e9e4f8;margin:.55rem 0;position:relative;overflow:hidden}
+.sk-line.short{width:55%}
+.anim-skeleton .sk-line::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:shimmer var(--motion-duration-cinematic) var(--motion-easing-linear) infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.spinner{display:inline-block;width:16px;height:16px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;vertical-align:-3px;margin-right:.5rem;animation:spin var(--motion-duration-cinematic) var(--motion-easing-linear) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.anim-button-loading{transition:opacity var(--motion-duration-base) var(--motion-easing-gentle)}
+.page-demo{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;min-height:190px}
+.page-panel{position:absolute;inset:0;padding:1.2rem;background:#fff}
+.page-panel.alt{background:#f1edfd}
+.anim-page{transition:transform var(--motion-duration-slow) var(--motion-easing-standard),opacity var(--motion-duration-slow) var(--motion-easing-standard)}
+.page-panel.hidden-right{transform:translateX(var(--motion-distance-page));opacity:0;pointer-events:none}
+.page-panel.hidden-left{transform:translateX(calc(-1 * var(--motion-distance-page)));opacity:0;pointer-events:none}
+.card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.mini-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.anim-card-enter{animation:card-in var(--motion-duration-base) var(--motion-easing-enter) both}
+@keyframes card-in{from{opacity:0;transform:translateY(var(--motion-distance-slide))}to{opacity:1;transform:translateY(0)}}
+
+/* ---- video templates ---- */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.video-frame{position:relative;background:linear-gradient(150deg,var(--violet-deep),var(--violet));border-radius:14px;color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.video-frame.ratio-16x9{aspect-ratio:16/9}
+.video-frame.ratio-9x16{aspect-ratio:9/16;max-height:460px;margin:0 auto;width:min(100%,260px)}
+.video-frame .safe{position:absolute;border:2px dashed rgba(255,255,255,.55);border-radius:8px;pointer-events:none}
+.video-frame.ratio-16x9 .safe{inset:10%}
+.video-frame.ratio-9x16 .safe{left:8%;right:8%;top:14%;bottom:20%}
+.video-frame .vmark{font-size:2.4rem;line-height:1}
+.video-frame .vtitle{font-weight:700;margin-top:.3rem}
+.video-frame .vcta{display:inline-block;margin-top:.5rem;background:var(--amber);color:var(--ink);font-weight:700;border-radius:999px;padding:.25rem .9rem}
+.anim-video-intro .vinner{animation:video-in var(--motion-duration-cinematic) var(--motion-easing-enter) both}
+@keyframes video-in{from{opacity:0;transform:translateY(var(--motion-distance-slide)) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.anim-video-outro .vinner{animation:video-out var(--motion-duration-cinematic) var(--motion-easing-exit) both}
+@keyframes video-out{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+
+/* ---- do / don't ---- */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.dd{grid-template-columns:1fr}}
+.dd .do{border-top:5px solid #15803d}
+.dd .dont{border-top:5px solid var(--coral)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+
+/* ---- reduced motion: designed fallback for every registered animation.
+   Applies via the OS setting, or the guideline's own preview toggle
+   (html.reduced-motion). Travel is removed; state changes become short
+   opacity fades or instant swaps. ---- */
+@media (prefers-reduced-motion: reduce){
+  .anim-logo-draw .loop,.anim-logo-draw .play{animation:fade-in var(--motion-duration-fast) var(--motion-easing-gentle) both}
+  .anim-logo-settle{animation:none}
+  .btn,.anim-button-press{transition:opacity var(--motion-duration-instant) var(--motion-easing-gentle)}
+  .btn:active,.anim-button-press:active{transform:none}
+  .anim-button-loading{transition:none}
+  .spinner{animation:none;border-top-color:rgba(255,255,255,.4)}
+  .anim-toggle .knob,.anim-toggle .track-on,.switch .knob,.switch .track-on{transition:none}
+  .anim-toast-in{animation:fade-in var(--motion-duration-fast) var(--motion-easing-gentle) both}
+  .anim-toast-out{animation:fade-out var(--motion-duration-fast) var(--motion-easing-gentle) both}
+  .anim-skeleton .sk-line::after{animation:none;transform:none;background:none}
+  .anim-page{transition:opacity var(--motion-duration-fast) var(--motion-easing-gentle)}
+  .page-panel.hidden-right,.page-panel.hidden-left{transform:none}
+  .anim-card-enter{animation:fade-in var(--motion-duration-fast) var(--motion-easing-gentle) both;animation-delay:0ms !important}
+  .anim-easing-dot{transition:none}
+  .anim-video-intro .vinner,.anim-video-outro .vinner{animation:none}
+}
+html.reduced-motion .anim-logo-draw .loop,html.reduced-motion .anim-logo-draw .play{animation:fade-in var(--motion-duration-fast) var(--motion-easing-gentle) both}
+html.reduced-motion .anim-logo-settle{animation:none}
+html.reduced-motion .btn,.anim-button-press{transition:opacity var(--motion-duration-instant) var(--motion-easing-gentle)}
+html.reduced-motion .btn:active,.anim-button-press:active{transform:none}
+html.reduced-motion .anim-button-loading{transition:none}
+html.reduced-motion .spinner{animation:none;border-top-color:rgba(255,255,255,.4)}
+html.reduced-motion .anim-toggle .knob,html.reduced-motion .anim-toggle .track-on,html.reduced-motion .switch .knob,html.reduced-motion .switch .track-on{transition:none}
+html.reduced-motion .anim-toast-in{animation:fade-in var(--motion-duration-fast) var(--motion-easing-gentle) both}
+html.reduced-motion .anim-toast-out{animation:fade-out var(--motion-duration-fast) var(--motion-easing-gentle) both}
+html.reduced-motion .anim-skeleton .sk-line::after{animation:none;transform:none;background:none}
+html.reduced-motion .anim-page{transition:opacity var(--motion-duration-fast) var(--motion-easing-gentle)}
+html.reduced-motion .page-panel.hidden-right,html.reduced-motion .page-panel.hidden-left{transform:none}
+html.reduced-motion .anim-card-enter{animation:fade-in var(--motion-duration-fast) var(--motion-easing-gentle) both;animation-delay:0ms !important}
+html.reduced-motion .anim-easing-dot{transition:none}
+html.reduced-motion .anim-video-intro .vinner,html.reduced-motion .anim-video-outro .vinner{animation:none}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}

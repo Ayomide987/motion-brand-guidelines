@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopin Motion Brand Guidelines — Concept Lab</title>
+<meta name="description" content="Concept motion design system for Loopin, a fictional short-video app: tokens, easing curves, logo animation, micro-interactions, video templates and reduced-motion fallbacks. Portfolio lab by Ayomide Titus Alonge.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to guidelines</a>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Concept · Fictional brand · Portfolio lab</span>
+    <h1>Loopin motion guidelines</h1>
+    <p><strong>Make it move.</strong> A complete motion design system for Loopin, a fictional
+    short-video creation app invented for this concept. No real product, users or results —
+    the craft on show is the system: tokens, easing, choreography, video templates and
+    reduced-motion fallbacks, all testable.</p>
+    <div class="logo-stage">
+      <svg class="logo-mark" id="hero-logo" viewBox="0 0 120 120" role="img" aria-label="Loopin logo: a loop ribbon with a play triangle">
+        <path class="loop" d="M60 14 a46 46 0 1 1 -32 78" />
+        <path class="play" d="M48 42 L84 60 L48 78 Z" />
+      </svg>
+      <div>
+        <button class="btn secondary anim-button-press" id="replay-logo" type="button">Replay logo animation</button>
+        <p class="note" style="color:#e9e4ff">Draw-on (560ms, enter) → play head lands → expressive settle. Total ≈1.3s, and it never blocks using the app.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn secondary anim-button-press" id="rm-toggle" type="button" aria-pressed="false">Preview reduced motion: off</button>
+      <span class="note" style="color:#e9e4ff">Simulates <code>prefers-reduced-motion</code> across every demo on this page.</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section aria-labelledby="principles-h">
+    <h2 id="principles-h">1 · Motion principles</h2>
+    <p class="lede">Six rules every animation in the product must pass in review.</p>
+    <div class="grid" id="principles"></div>
+  </section>
+
+  <section aria-labelledby="tokens-h">
+    <h2 id="tokens-h">2 · Tokens</h2>
+    <p class="lede">The only durations, distances and stagger values allowed in product code.
+    Interface motion caps at <strong>360ms</strong>; anything longer is a brand or video moment.</p>
+    <h3>Durations</h3>
+    <div id="duration-table"></div>
+    <h3>Distances &amp; stagger</h3>
+    <div id="distance-table"></div>
+  </section>
+
+  <section aria-labelledby="easing-h">
+    <h2 id="easing-h">3 · Easing curves</h2>
+    <p class="lede">Six cubic-bezier tokens. Press play to feel each curve — the dot is driven by the
+    same bezier solver the tests verify. Note <code>expressive</code> overshooting past 1.0: brand moments only.</p>
+    <div class="grid" id="easing-cards"></div>
+  </section>
+
+  <section aria-labelledby="logo-h">
+    <h2 id="logo-h">4 · Logo animation storyboard</h2>
+    <p class="lede">Five frames, one continuous line. Reduced motion: the finished mark fades in — no stroke travel.</p>
+    <div class="storyboard" id="storyboard"></div>
+  </section>
+
+  <section aria-labelledby="micro-h">
+    <h2 id="micro-h">5 · UI micro-interactions</h2>
+    <p class="lede">Live demos. Every one animates transform/opacity only and has a designed reduced-motion state — try the toggle at the top.</p>
+
+    <div class="demo-row">
+      <div class="card demo-box">
+        <h3>Button: press → loading → success</h3>
+        <button class="btn anim-button-press anim-button-loading" id="publish-btn" type="button">Publish video</button>
+        <p class="note" id="publish-status" role="status">Press feedback in 80ms; label crossfades to a spinner, then to a tick. Width never animates.</p>
+      </div>
+      <div class="card demo-box">
+        <h3>Toggle</h3>
+        <button class="switch anim-toggle" id="notify-switch" type="button" role="switch" aria-checked="false" aria-label="Notifications">
+          <span class="track-on"></span><span class="knob"></span>
+        </button>
+        <p class="note" id="notify-status" role="status">Notifications off. Knob travels 26px in 140ms (standard); state is announced, not just shown.</p>
+      </div>
+      <div class="card demo-box">
+        <h3>Toast</h3>
+        <button class="btn secondary anim-button-press" id="toast-btn" type="button">Save draft</button>
+        <div class="toast-zone" id="toast-zone" aria-live="polite"></div>
+        <p class="note">Enters rising 12px over 220ms (enter); leaves in 140ms (exit). Exits are always faster than entrances.</p>
+      </div>
+    </div>
+
+    <div class="demo-row" style="margin-top:1rem">
+      <div class="card demo-box">
+        <h3>Skeleton loading</h3>
+        <div class="skeleton anim-skeleton" id="skeleton" aria-hidden="true">
+          <div class="sk-line" style="width:70%"></div>
+          <div class="sk-line"></div>
+          <div class="sk-line short"></div>
+        </div>
+        <p class="note" id="skeleton-status" role="status">Shimmer is a translating highlight (transform only), and it stops the moment content lands.</p>
+        <button class="btn secondary anim-button-press" id="skeleton-btn" type="button">Load content</button>
+      </div>
+      <div class="card demo-box">
+        <h3>Page transition</h3>
+        <div class="page-demo">
+          <div class="page-panel anim-page" id="panel-a">
+            <strong>Home feed</strong>
+            <p class="note">Outgoing page drifts 48px and fades; incoming page arrives from the opposite side. 360ms, standard.</p>
+          </div>
+          <div class="page-panel alt anim-page hidden-right" id="panel-b">
+            <strong tabindex="-1" id="panel-b-heading">Your drafts</strong>
+            <p class="note">Focus moves to the new heading — motion never replaces focus management.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn secondary anim-button-press" id="page-btn" type="button">Go to drafts →</button>
+        </div>
+      </div>
+    </div>
+
+    <h3>Staggered card entrance</h3>
+    <p class="lede">50ms stagger, capped after 8 items so a long feed never trickles in.</p>
+    <button class="btn secondary anim-button-press" id="cards-btn" type="button">Replay entrance</button>
+    <div class="card-list" id="card-list" style="margin-top:1rem"></div>
+  </section>
+
+  <section aria-labelledby="video-h">
+    <h2 id="video-h">6 · Video intro / outro templates</h2>
+    <p class="lede">Landscape and vertical end-cards with safe zones (dashed) and segment timings that sum to the template total.
+    Reduced motion holds the static end-card frame.</p>
+    <div class="video-grid" id="video-grid"></div>
+    <div id="video-tables"></div>
+  </section>
+
+  <section aria-labelledby="registry-h">
+    <h2 id="registry-h">7 · Animation registry</h2>
+    <p class="lede">Every approved animation, its tokens, the only properties it may animate, and its reduced-motion fallback.
+    If it is not in this table, it does not ship.</p>
+    <div id="registry-table"></div>
+  </section>
+
+  <section aria-labelledby="dd-h">
+    <h2 id="dd-h">8 · Do / don’t</h2>
+    <div class="dd" id="dos-donts"></div>
+  </section>
+
+  <section aria-labelledby="perf-h">
+    <h2 id="perf-h">9 · Performance notes</h2>
+    <div class="card"><ul id="perf-list" style="margin:0;padding-left:1.2rem"></ul></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Concept motion system for the fictional brand Loopin — designed and built by
+    <strong>Ayomide Titus Alonge</strong>, Ibadan, Nigeria. Portfolio lab: no real product,
+    users, metrics or client work are claimed. Zero dependencies; open <code>index.html</code> or run <code>npm start</code>.
+  </div>
+</footer>
+<script src="src/motion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
